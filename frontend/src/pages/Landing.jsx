@@ -24,7 +24,8 @@ export default function Landing() {
       formData.append('resume', file);
       formData.append('jobRole', jobRole);
 
-      const { data } = await axios.post('/api/resume/analyze', formData, {
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+      const { data } = await axios.post(`${baseUrl}/api/resume/analyze`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
